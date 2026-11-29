@@ -1,102 +1,127 @@
 # Email Intelligence
 
-**A personalized email agent with long-term memory, real Gmail integration, and systematic evaluation.**
+**A personalized AI agent with long-term memory, human-in-the-loop learning, and real Gmail integration.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Agent%20Workflow-1C3C3C)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Persistence-4169E1?logo=postgresql&logoColor=white)
+![LangMem](https://img.shields.io/badge/LangMem-Adaptive%20Memory-6366F1)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
 ![Gmail](https://img.shields.io/badge/Gmail-Read--only-EA4335?logo=gmail&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
-![Tests](https://img.shields.io/badge/Initial%20tests-11%20passed-2EA44F)
 
-Email Intelligence is a local-first email assistant that classifies incoming emails into **Ignore**, **Notify**, and **Respond**, learns user preferences through multiple memory mechanisms, and produces a local daily digest. It combines an LLM-based agent with a persistent database, incremental mailbox synchronization, and an evaluation framework for analyzing memory effectiveness and failure modes.
+[Product Demo](#product-demo) · [Architecture](#system-architecture) · [Evaluation](#evaluation--optimization) · [Quick Start](#quick-start)
 
-The Gmail integration is read-only: the application does not send, delete, archive, or modify real emails. Model inference and embeddings use external APIs, so local-first does not mean fully offline.
+## Overview
 
-## Key Features
+Most email classifiers make decisions using static rules or one-off prompts. Email Intelligence explores a different approach: **an agent that remembers user preferences, retrieves relevant experiences, and adapts its behavior through explicit feedback.**
 
-| Component | Description |
-| --- | --- |
-| Email triage | Structured LLM classification and conditional routing with LangGraph |
-| Long-term memory | Semantic fact retrieval, episodic example retrieval, and procedural rule optimization with LangMem |
-| Gmail integration | OAuth 2.0, MIME parsing, HTML-to-text conversion, and text normalization |
-| Incremental synchronization | Gmail History API, persisted checkpoints, and message-ID-based deduplication |
-| Persistent storage | PostgreSQL-backed LangGraph Store with pgvector configuration for semantic retrieval |
-| Local digest | Category counts, email subjects, senders, and previews saved locally |
-| Evaluation | Controlled memory comparisons, latency measurements, and failure analysis |
-| Application interface | Streamlit dashboard, configurable CLI scheduling, and a macOS desktop wrapper (implemented; local validation pending) |
+The project brings together agent orchestration, persistent memory, real-world API integration, and quantitative evaluation in a local email management application.
+
+| **3** | **11/11** | **20** | **11/12 → 12/12** |
+| :---: | :---: | :---: | :---: |
+| Long-term memory types | Automated tests passed | Real emails processed in initial batch | Fact recall with guided retrieval |
+
+## Product Demo
+
+<p align="center">
+  <img src="docs/screencapture.png" alt="Email Intelligence dashboard" width="900">
+</p>
+
+The local dashboard organizes emails into three actionable categories:
+
+- **Ignore** — irrelevant or low-priority messages.
+- **Notify** — important information that does not require a reply.
+- **Respond** — messages that need attention or a response.
+
+Users can browse classification history, search and filter emails, synchronize new messages, and review local email digests. An optional desktop launcher provides a dedicated application window on macOS.
+
+### Human-in-the-loop learning
+
+The latest implementation connects the dashboard to the agent's memory layer through two explicit feedback mechanisms:
+
+```mermaid
+flowchart LR
+    A[AI classification] --> B[User correction]
+    B --> C[Updated email record]
+    B --> D[Learn from example]
+    E[Explicit user preference] --> F[LangMem optimizer]
+    D --> G[(Episodic memory)]
+    F --> H[(Procedural memory)]
+    G --> I[Future classification]
+    H --> I
+```
+
+For example, a user can correct an AI internship announcement from **Ignore** to **Notify**, save that example for future retrieval, or explicitly teach the agent to prioritize similar opportunities.
+
+A one-off correction and a general preference update are separate operations, giving the user control over what the agent learns. The memory mechanisms have been evaluated independently; end-to-end validation of the newly integrated dashboard feedback path is pending.
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    A[Manual run / Daily CLI scheduler] --> B[Gmail API - OAuth 2.0]
-    B --> C[Incremental sync and deduplication]
-    C --> D[MIME parsing and text preprocessing]
-    D --> E[LangGraph triage router]
-    P[(PostgreSQL / pgvector)] --> C
-    P --> F[Episodic examples and procedural rules]
-    F --> E
-    E --> G{Classification}
-    G --> H[Ignore]
-    G --> I[Notify]
-    G --> J[Respond]
-    H --> K[Classification records]
-    I --> K
-    J --> K
-    K --> P
-    K --> L[Local daily digest]
-    P --> M[Streamlit dashboard]
-    J -. Separate agent workflow .-> N[Response agent and mock tools]
-    P -. Semantic memory .-> N
-    O[User feedback / LangMem optimizer] -. Updates rules .-> P
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="Email Intelligence system architecture" width="950">
+</p>
 
-The solid arrows show the primary classification and reporting path, including the implemented dashboard and scheduling interfaces. The dashed arrows show separately implemented agent capabilities. The Gmail batch pipeline invokes the triage node directly; it does not automatically execute response tools or learn from real email content.
+| Layer | Engineering approach |
+| --- | --- |
+| Data ingestion | Gmail API, OAuth 2.0, MIME parsing, text preprocessing |
+| Agent orchestration | LangGraph, structured LLM outputs, conditional routing, tool calling |
+| Memory & learning | LangMem, embedding retrieval, few-shot examples, feedback-driven rule updates |
+| Persistence | PostgreSQL / pgvector, user-specific namespaces, synchronization checkpoints, message-ID deduplication |
+| Application | Streamlit dashboard, local digests, CLI scheduling, PyWebView desktop launcher |
+| Evaluation | Controlled comparisons, failure analysis, latency measurement, automated testing |
 
-### LangGraph Agent Workflow
+The live Gmail pipeline performs classification and reporting. The separate LangGraph response-agent workflow uses semantic memory and mock response tools; it does not automatically send real emails.
 
-![LangGraph agent workflow](docs/agent_workflow.png)
+### Three types of long-term memory
 
-The graph is generated from the compiled LangGraph workflow rather than drawn manually. It shows the routing logic and, when subgraph expansion is enabled, the response agent's internal model/tool loop. This is distinct from the Gmail batch-processing pipeline.
-
-## Long-Term Memory
-
-| Memory type | Stores | Mechanism |
+| Memory | What it remembers | How it is used |
 | --- | --- | --- |
-| Semantic | User and project facts | Embedding-based retrieval through memory tools |
-| Episodic | Historical emails and corrected labels | Similarity search and few-shot examples injected into the triage prompt |
-| Procedural | User-specific behavior and classification rules | Feedback-driven prompt optimization with LangMem |
+| **Semantic** | Facts and user knowledge | Retrieve relevant information for response generation |
+| **Episodic** | Previous emails and their corrected labels | Retrieve similar examples to inform future classification |
+| **Procedural** | User preferences and behavior rules | Update instructions through explicit feedback and prompt optimization |
 
-Memory and operational state are separated into user-specific namespaces. Synchronization cursors and classification records use exact-key storage without vector indexing, while searchable memories can use embedding-based retrieval.
+Memory persists across application sessions rather than relying solely on conversation context.
 
-## Evaluation and Testing
+## Evaluation & Optimization
 
-The evaluation suite uses synthetic emails and known ground-truth labels or facts. The experiments compare default behavior with memory-enabled behavior under small, controlled test conditions.
+The project evaluates memory effectiveness separately from the product demo, using synthetic tasks with known expected labels or facts.
 
-### Initial Experimental Results
-
-| Experiment | Baseline / before | Memory-enabled / after | Test size |
+| Experiment | Before | After | Evaluation size |
 | --- | ---: | ---: | --- |
-| Default triage accuracy | 100% (12/12) | — | 12 emails |
-| Procedural preference adherence | 0% (0/4) | 100% (4/4) | 4 target emails |
-| Procedural control-case accuracy | 100% (4/4) | 100% (4/4) | 4 control emails |
-| Episodic preference adherence | 0% (0/4) | 25% (1/4) | 4 target emails |
-| Episodic overall accuracy | 50% (4/8) | 62.5% (5/8) | 8 emails |
-| Semantic fact recall | 0% (0/4) | 75% (3/4) | 4 factual tasks |
-| Semantic mean latency | 3.03 s | 3.17 s | 4 tasks per condition |
+| [Procedural preference adherence](evaluation/procedural_results.json) | 0% | **100%** | 4 target cases |
+| Procedural control-case accuracy | 100% | **100%** | 4 control cases |
+| [Episodic preference adherence](evaluation/episodic_results.json) | 0% | **25%** | 4 target cases |
+| Episodic overall accuracy | 50% | **62.5%** | 8 cases |
+| [Semantic fact recall](evaluation/semantic_results.json) | 0% | **75%** | 4 factual tasks |
 
-Procedural preference adherence compares both conditions against the **new** preference. It is different from the before/after classification accuracy calculated against each condition's own ground truth.
+The procedural experiment achieved the requested change on all four target cases while preserving performance on the four control cases. Episodic retrieval generalized less reliably, revealing a limitation of relying on a small set of examples.
 
-**Failure analysis:** Episodic memory influenced only one of four target emails, suggesting limited generalization from sparse examples. The failed semantic-memory task did not invoke the search tool, indicating a tool-selection failure rather than an observed retrieval failure. These observations motivate retrieval-policy and memory-utilization experiments.
+### Case study: improving retrieval reliability
 
-These are exploratory results from small, synthetic datasets, not production accuracy estimates or evidence of statistical significance. Fact recall is measured using keyword matching; this does not fully establish factual correctness. The measured latencies are sample observations, not service-level guarantees.
+**Problem.** The semantic-memory agent occasionally generated a response without invoking its memory search tool, even when the required fact was stored.
 
-### Engineering Validation
+**Intervention.** Introduce explicit retrieval guidance and compare it with autonomous tool selection across four synthetic tasks repeated three times per strategy.
 
-- 11 initial automated unit and integration tests passed, covering memory storage, routing, feedback updates, and the feedback-to-routing workflow. External model behavior is mocked in these tests.
-- PostgreSQL cross-process persistence was verified by reading a previously stored item from a separate Python process.
-- The first real Gmail batch successfully classified and processed 20 emails and generated a local report. The real emails were not manually labeled for an accuracy evaluation.
+| Metric | Autonomous retrieval | Guided retrieval |
+| --- | ---: | ---: |
+| Fact recall | 91.67% (11/12) | **100% (12/12)** |
+| Search tool call rate | 91.67% | **100%** |
+| Retrieval hit rate | 91.67% | **100%** |
+| Mean latency | 3.47 s | **3.25 s** |
+
+The observed failure was a tool-selection error rather than a failed search. Explicit guidance eliminated that error in this small comparison, without increasing the observed average latency.
+
+[Experiment code](evaluation/run_retrieval_comparison.py) · [Detailed results](evaluation/retrieval_comparison_results.json) · [All evaluations](evaluation/)
+
+> These are exploratory, small-scale synthetic experiments, not production accuracy estimates. Fact recall uses keyword matching, and the repeated trials do not establish statistical significance. The 20 real emails demonstrate integration, not measured classification accuracy.
+
+## Engineering Highlights
+
+- **Real-world integration:** connected an authorized Gmail account and processed an initial batch of 20 real emails with local digest generation.
+- **Incremental data processing:** implemented Gmail History API synchronization, persisted checkpoints, deduplication and an expired-history recovery path.
+- **Persistent memory:** migrated from in-memory prototypes to PostgreSQL-backed storage and verified persistence across Python processes.
+- **Reliability & testing:** 11 automated tests passed, covering memory operations, routing, optimization and graph integration using mocked model behavior.
+- **Product delivery:** transformed notebook prototypes into a modular application with a dashboard, desktop launcher and a newly integrated feedback interface.
 
 ## Getting Started
 
@@ -212,50 +237,12 @@ python -m pytest tests/ -v
 
 The `tests/` suite uses mocks for external inference. The root-level `test_gmail.py` is a manual integration smoke test that accesses an authorized Gmail account; it is not part of the mocked unit-test suite.
 
-## Project Structure
+## Project Status & Privacy
 
-```text
-email-assistant/
-├── email_assistant/
-│   ├── config.py           # Model and application configuration
-│   ├── state.py            # Graph state schema
-│   ├── graph.py            # LangGraph workflow
-│   ├── triage.py           # Structured email classification
-│   ├── response.py         # Response agent and tool calling
-│   ├── tools.py            # Mock response tools and memory tools
-│   ├── memory.py           # In-memory and persistent stores
-│   ├── optimizer.py        # Feedback-driven rule updates
-│   ├── prompts.py          # Instructions and few-shot formatting
-│   ├── gmail.py            # Gmail OAuth and synchronization
-│   ├── preprocessing.py    # MIME text cleanup helpers
-│   ├── pipeline.py         # Batch orchestration and deduplication
-│   ├── repository.py       # Database access for dashboard
-│   └── digest.py           # Local report generation
-├── evaluation/             # Synthetic benchmarks and result files
-├── tests/                  # Unit and integration tests
-├── notebooks/              # Learning and prototyping notebooks
-├── docs/                   # Architecture and workflow assets
-├── app.py                  # Streamlit dashboard
-├── desktop.py              # Optional desktop launcher
-├── run_gmail.py            # Batch and daily scheduler entry point
-├── test_gmail.py           # Manual Gmail smoke test
-├── main.py                 # Memory feedback demonstration
-├── requirements.txt
-└── README.md
-```
-
-## Privacy, Limitations, and Roadmap
-
-- Gmail access is read-only; the response agent's email and calendar tools are mocks.
-- The batch pipeline automatically sends candidate email data to external LLM and embedding services during processing. Use a dedicated test mailbox and avoid sensitive content.
-- Local reports and database records may contain private information. Credentials, OAuth tokens, database dumps, and real mailbox data must not be committed.
-- The first Gmail batch and database persistence are verified. Incremental restart behavior, expired-history recovery, scheduler execution, and the full dashboard/desktop experience require additional testing.
-- Current digest previews are text excerpts, not model-generated summaries. An empty batch may replace the latest text report.
-- The current implementation is designed for a single local user and single execution process. It does not provide production-grade concurrency, authentication, retry policies, or prompt-injection defenses.
-- Planned improvements include dashboard-based feedback learning, robust retrieval policies, more diverse held-out benchmarks, configurable scheduling in the UI, and optional draft generation with human approval.
+This is a local, single-user MVP. Gmail access is read-only; no real emails are automatically sent or modified. Model inference and embeddings use external APIs, so the application is not fully offline. Use a test mailbox and avoid sensitive email content. Full end-to-end feedback, scheduling, restart recovery and desktop packaging still require broader validation; the project does not claim production-grade security or deployment readiness.
 
 ## Acknowledgements
 
-The core memory concepts and initial email-agent workflow are adapted from DeepLearning.AI's [Long-Term Agentic Memory with LangGraph](https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/) course and the LangGraph/LangMem ecosystem.
+The initial email-agent workflow and memory concepts are adapted from DeepLearning.AI's [Long-Term Agentic Memory with LangGraph](https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/) course.
 
-This project extends the learning prototype with modular application code, automated testing, independent memory evaluations, Gmail OAuth integration, PostgreSQL persistence, incremental synchronization, and local digest generation. AI coding assistance was used during implementation and documentation. The project is a learning and engineering portfolio project, not a production email service.
+This project extends the course prototype with modular application development, custom memory evaluations and retrieval-policy experiments, automated tests, Gmail OAuth integration, PostgreSQL persistence, incremental synchronization, and a local product interface. AI coding assistance was used during implementation and documentation.

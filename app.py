@@ -15,6 +15,10 @@ from email_assistant.repository import (
 
 from email_assistant.pipeline import run_pipeline
 
+from email_assistant.feedback import (
+    save_correction,
+    learn_preference
+)
 
 TIMEZONE = ZoneInfo("Asia/Singapore")
 
@@ -36,7 +40,11 @@ st.title("📬 Email Intelligence")
 st.caption(
     "Personal Email Assistant with Long-term Memory"
 )
+if "feedback_message" in st.session_state:
 
+    st.success(
+        st.session_state.pop("feedback_message")
+    )
 
 # 2. Identify current user
 if "user_id" not in st.session_state:
@@ -322,3 +330,126 @@ for i, record in enumerate(
             st.caption("Message ID")
 
             st.code(record["message_id"])
+            
+            st.divider()
+
+            st.subheader("Correct Classification")
+
+            message_id = record["message_id"]
+
+            labels = [
+                "ignore",
+                "notify",
+                "respond"
+            ]
+
+            new_label = st.selectbox(
+                "Correct classification",
+                labels,
+                index=labels.index(classification),
+                format_func=lambda x: CATEGORIES[x],
+                key=f"correction_{message_id}"
+            )
+
+            learn = st.checkbox(
+                "Learn from this example",
+                value=False,
+                key=f"learn_{message_id}"
+            )
+
+            if learn:
+
+                st.caption(
+                    "The email example will be stored "
+                    "in long-term memory using "
+                    "the embedding API."
+                )
+
+            if st.button(
+                "Save correction",
+                key=f"save_{message_id}"
+            ):
+
+                try:
+
+                    with st.spinner("Saving feedback..."):
+
+                        save_correction(
+                            user_id=user_id,
+                            message_id=message_id,
+                            new_label=new_label,
+                            learn=learn
+                        )
+
+                    message = "Classification updated."
+
+                    if learn:
+                        message += " Episodic memory saved."
+
+                    st.session_state[
+                        "feedback_message"
+                    ] = message
+
+                    st.rerun()
+
+                except Exception as e:
+
+                    st.error(f"Feedback failed: {e}")
+
+            st.divider()
+
+            st.subheader("Teach a Preference")
+
+            feedback = st.text_area(
+                "How should similar emails be handled?",
+                placeholder=(
+                    "Always notify me about AI Agent "
+                    "internship opportunities."
+                ),
+                key=f"feedback_{message_id}"
+            )
+
+            st.caption(
+                "This will use the LLM optimizer "
+                "to update future classification rules."
+            )
+
+            if st.button(
+                "Update long-term rules",
+                key=f"rule_{message_id}"
+            ):
+
+                try:
+
+                    with st.spinner(
+                        "Learning your preference..."
+                    ):
+
+                        changed = learn_preference(
+                            user_id=user_id,
+                            old_label=record.get(
+                                "original_classification",
+                                classification
+                            ),
+                            new_label=classification,
+                            feedback=feedback
+                        )
+
+                    if changed:
+
+                        st.success(
+                            "Updated memory rules: "
+                            + ", ".join(changed)
+                        )
+
+                    else:
+
+                        st.info(
+                            "No rules were changed."
+                        )
+
+                except Exception as e:
+
+                    st.error(
+                        f"Memory update failed: {e}"
+                    )
