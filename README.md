@@ -17,10 +17,6 @@ Most email classifiers make decisions using static rules or one-off prompts. Ema
 
 The project brings together agent orchestration, persistent memory, real-world API integration, and quantitative evaluation in a local email management application.
 
-| **3** | **11/11** | **20** | **11/12 → 12/12** |
-| :---: | :---: | :---: | :---: |
-| Long-term memory types | Automated tests passed | Real emails processed in initial batch | Fact recall with guided retrieval |
-
 ## Product Demo
 
 <p align="center">
