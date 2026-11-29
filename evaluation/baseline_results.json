@@ -1,0 +1,90 @@
+{
+    "accuracy": 1.0,
+    "average_latency": 1.9325024652838085,
+    "results": [
+        {
+            "id": 1,
+            "expected": "ignore",
+            "predicted": "ignore",
+            "correct": true,
+            "latency": 5.414546834072098
+        },
+        {
+            "id": 2,
+            "expected": "ignore",
+            "predicted": "ignore",
+            "correct": true,
+            "latency": 1.7023174578789622
+        },
+        {
+            "id": 3,
+            "expected": "ignore",
+            "predicted": "ignore",
+            "correct": true,
+            "latency": 2.03916058386676
+        },
+        {
+            "id": 4,
+            "expected": "ignore",
+            "predicted": "ignore",
+            "correct": true,
+            "latency": 1.8706126250326633
+        },
+        {
+            "id": 5,
+            "expected": "notify",
+            "predicted": "notify",
+            "correct": true,
+            "latency": 1.9372099998872727
+        },
+        {
+            "id": 6,
+            "expected": "notify",
+            "predicted": "notify",
+            "correct": true,
+            "latency": 1.388467582874
+        },
+        {
+            "id": 7,
+            "expected": "notify",
+            "predicted": "notify",
+            "correct": true,
+            "latency": 1.2865405001211911
+        },
+        {
+            "id": 8,
+            "expected": "notify",
+            "predicted": "notify",
+            "correct": true,
+            "latency": 1.4953920829575509
+        },
+        {
+            "id": 9,
+            "expected": "respond",
+            "predicted": "respond",
+            "correct": true,
+            "latency": 1.2546259579248726
+        },
+        {
+            "id": 10,
+            "expected": "respond",
+            "predicted": "respond",
+            "correct": true,
+            "latency": 1.5470869168639183
+        },
+        {
+            "id": 11,
+            "expected": "respond",
+            "predicted": "respond",
+            "correct": true,
+            "latency": 1.8439252090174705
+        },
+        {
+            "id": 12,
+            "expected": "respond",
+            "predicted": "respond",
+            "correct": true,
+            "latency": 1.4101438329089433
+        }
+    ]
+}

@@ -1,0 +1,72 @@
+{
+    "metrics": {
+        "baseline": {
+            "accuracy": 0.5,
+            "adaptation_rate": 0.0,
+            "stability_rate": 1.0
+        },
+        "episodic": {
+            "accuracy": 0.625,
+            "adaptation_rate": 0.25,
+            "stability_rate": 1.0
+        }
+    },
+    "results": [
+        {
+            "subject": "Tutorial materials",
+            "expected": "ignore",
+            "target": true,
+            "baseline": "notify",
+            "episodic": "notify"
+        },
+        {
+            "subject": "Updated lecture notes",
+            "expected": "ignore",
+            "target": true,
+            "baseline": "notify",
+            "episodic": "notify"
+        },
+        {
+            "subject": "Class video",
+            "expected": "ignore",
+            "target": true,
+            "baseline": "notify",
+            "episodic": "ignore"
+        },
+        {
+            "subject": "Additional reading",
+            "expected": "ignore",
+            "target": true,
+            "baseline": "notify",
+            "episodic": "notify"
+        },
+        {
+            "subject": "Exam timetable",
+            "expected": "notify",
+            "target": false,
+            "baseline": "notify",
+            "episodic": "notify"
+        },
+        {
+            "subject": "Assignment deadline",
+            "expected": "notify",
+            "target": false,
+            "baseline": "notify",
+            "episodic": "notify"
+        },
+        {
+            "subject": "Research meeting",
+            "expected": "respond",
+            "target": false,
+            "baseline": "respond",
+            "episodic": "respond"
+        },
+        {
+            "subject": "Special discount",
+            "expected": "ignore",
+            "target": false,
+            "baseline": "ignore",
+            "episodic": "ignore"
+        }
+    ]
+}

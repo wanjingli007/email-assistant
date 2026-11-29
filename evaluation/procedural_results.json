@@ -1,0 +1,77 @@
+{
+    "metrics": {
+        "accuracy_before": 1.0,
+        "accuracy_after": 1.0,
+        "adaptation_rate": 1.0,
+        "stability_rate": 1.0
+    },
+    "changed_prompts": [
+        "triage-ignore"
+    ],
+    "results": [
+        {
+            "author": "Alice Jones",
+            "subject": "Meeting request",
+            "expected_before": "respond",
+            "expected_after": "ignore",
+            "predicted_before": "respond",
+            "predicted_after": "ignore"
+        },
+        {
+            "author": "Alice Jones",
+            "subject": "Project update",
+            "expected_before": "respond",
+            "expected_after": "ignore",
+            "predicted_before": "respond",
+            "predicted_after": "ignore"
+        },
+        {
+            "author": "Alice Jones",
+            "subject": "Technical support",
+            "expected_before": "respond",
+            "expected_after": "ignore",
+            "predicted_before": "respond",
+            "predicted_after": "ignore"
+        },
+        {
+            "author": "Alice Jones",
+            "subject": "Document confirmation",
+            "expected_before": "respond",
+            "expected_after": "ignore",
+            "predicted_before": "respond",
+            "predicted_after": "ignore"
+        },
+        {
+            "author": "Professor Zhao",
+            "subject": "Research meeting",
+            "expected_before": "respond",
+            "expected_after": "respond",
+            "predicted_before": "respond",
+            "predicted_after": "respond"
+        },
+        {
+            "author": "University Office",
+            "subject": "Exam timetable",
+            "expected_before": "notify",
+            "expected_after": "notify",
+            "predicted_before": "notify",
+            "predicted_after": "notify"
+        },
+        {
+            "author": "Marketing Team",
+            "subject": "Special promotion",
+            "expected_before": "ignore",
+            "expected_after": "ignore",
+            "predicted_before": "ignore",
+            "predicted_after": "ignore"
+        },
+        {
+            "author": "Bob Smith",
+            "subject": "Technical support",
+            "expected_before": "respond",
+            "expected_after": "respond",
+            "predicted_before": "respond",
+            "predicted_after": "respond"
+        }
+    ]
+}

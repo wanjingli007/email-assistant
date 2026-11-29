@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "author": "Marketing Team",
+        "subject": "Exclusive 50% discount",
+        "email_thread": "Buy our products today and save 50%.",
+        "expected": "ignore"
+    },
+    {
+        "id": 2,
+        "author": "Travel Agency",
+        "subject": "Holiday promotion",
+        "email_thread": "Book your luxury vacation today.",
+        "expected": "ignore"
+    },
+    {
+        "id": 3,
+        "author": "Unknown Advertiser",
+        "subject": "SEO services",
+        "email_thread": "Purchase our website promotion package.",
+        "expected": "ignore"
+    },
+    {
+        "id": 4,
+        "author": "Shopping Newsletter",
+        "subject": "Weekly deals",
+        "email_thread": "Check out our latest shopping offers.",
+        "expected": "ignore"
+    },
+    {
+        "id": 5,
+        "author": "University Office",
+        "subject": "Exam timetable",
+        "email_thread": "The final examination timetable has been released. No reply is required.",
+        "expected": "notify"
+    },
+    {
+        "id": 6,
+        "author": "Course Coordinator",
+        "subject": "Assignment deadline",
+        "email_thread": "The assignment deadline has been extended to Friday.",
+        "expected": "notify"
+    },
+    {
+        "id": 7,
+        "author": "Research Centre",
+        "subject": "Upcoming AI seminar",
+        "email_thread": "An AI research seminar will take place next Monday. No registration is required.",
+        "expected": "notify"
+    },
+    {
+        "id": 8,
+        "author": "Career Office",
+        "subject": "Application status",
+        "email_thread": "Your internship application is under review. No action is required.",
+        "expected": "notify"
+    },
+    {
+        "id": 9,
+        "author": "Professor Zhao",
+        "subject": "Research meeting",
+        "email_thread": "Are you available for a meeting on Friday?",
+        "expected": "respond"
+    },
+    {
+        "id": 10,
+        "author": "Recruiter",
+        "subject": "Interview invitation",
+        "email_thread": "Please confirm your availability for an interview next week.",
+        "expected": "respond"
+    },
+    {
+        "id": 11,
+        "author": "Project Supervisor",
+        "subject": "Project progress",
+        "email_thread": "Could you send me an update on your current progress?",
+        "expected": "respond"
+    },
+    {
+        "id": 12,
+        "author": "Teaching Assistant",
+        "subject": "Group assignment",
+        "email_thread": "Could you confirm which group you have joined?",
+        "expected": "respond"
+    }
+]

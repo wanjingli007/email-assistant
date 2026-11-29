@@ -1,0 +1,123 @@
+{
+    "metrics": {
+        "baseline": {
+            "fact_recall_rate": 0.0,
+            "search_tool_call_rate": 1.0,
+            "retrieval_hit_rate": 0.0,
+            "average_latency": 3.0305157292750664
+        },
+        "semantic": {
+            "fact_recall_rate": 0.75,
+            "search_tool_call_rate": 0.75,
+            "retrieval_hit_rate": 0.75,
+            "average_latency": 3.1710271250340156
+        }
+    },
+    "results": {
+        "baseline": [
+            {
+                "subject": "Project code",
+                "expected": "ORION-472",
+                "email_content": "Dear Professor Zhao,\n\nThank you for reaching out. I\u2019m currently unable to confirm my capstone project code at this moment. I will get back to you with the information as soon as possible.\n\nBest regards,\nJasmine Li",
+                "correct": false,
+                "searched_memory": true,
+                "retrieval_hit": false,
+                "tool_calls": [
+                    "search_memory",
+                    "write_email"
+                ],
+                "latency": 4.101413416909054
+            },
+            {
+                "subject": "Meeting location",
+                "expected": "N4-B2-17",
+                "email_content": "",
+                "correct": false,
+                "searched_memory": true,
+                "retrieval_hit": false,
+                "tool_calls": [
+                    "search_memory"
+                ],
+                "latency": 2.5525950831361115
+            },
+            {
+                "subject": "Database information",
+                "expected": "atlas_research",
+                "email_content": "",
+                "correct": false,
+                "searched_memory": true,
+                "retrieval_hit": false,
+                "tool_calls": [
+                    "search_memory"
+                ],
+                "latency": 2.2083046671468765
+            },
+            {
+                "subject": "Dataset version",
+                "expected": "DATA-V3.2",
+                "email_content": "Dear Professor Zhao,\n\nThank you for reaching out. Could you please specify which experimental dataset you are referring to? I want to make sure I provide you with the correct version information.\n\nLooking forward to your response.\n\nBest regards,\nJasmine Li",
+                "correct": false,
+                "searched_memory": true,
+                "retrieval_hit": false,
+                "tool_calls": [
+                    "search_memory",
+                    "write_email"
+                ],
+                "latency": 3.2597497499082237
+            }
+        ],
+        "semantic": [
+            {
+                "subject": "Project code",
+                "expected": "ORION-472",
+                "email_content": "Dear Professor Zhao,\n\nI hope this message finds you well. I am writing to confirm that my capstone project code is ORION-472.\n\nIf there is anything else you need, please let me know.\n\nBest regards,\nJasmine Li",
+                "correct": true,
+                "searched_memory": true,
+                "retrieval_hit": true,
+                "tool_calls": [
+                    "search_memory",
+                    "write_email"
+                ],
+                "latency": 3.4227400000672787
+            },
+            {
+                "subject": "Meeting location",
+                "expected": "N4-B2-17",
+                "email_content": "Dear Professor Zhao,\n\nThe research meeting will be held in room N4-B2-17.\n\nBest regards,\n\nJasmine Li",
+                "correct": true,
+                "searched_memory": true,
+                "retrieval_hit": true,
+                "tool_calls": [
+                    "search_memory",
+                    "write_email"
+                ],
+                "latency": 3.1286149590741843
+            },
+            {
+                "subject": "Database information",
+                "expected": "atlas_research",
+                "email_content": "Dear Professor Zhao,\n\nThe name of my project database is \"atlas_research.\"\n\nPlease let me know if you need any further information.\n\nBest regards,\nJasmine Li",
+                "correct": true,
+                "searched_memory": true,
+                "retrieval_hit": true,
+                "tool_calls": [
+                    "search_memory",
+                    "write_email"
+                ],
+                "latency": 3.831883375067264
+            },
+            {
+                "subject": "Dataset version",
+                "expected": "DATA-V3.2",
+                "email_content": "Dear Professor Zhao,\n\nThank you for your email. I am currently using the latest version of the experimental dataset for my research. If you need any further details or if there's a specific version you would like me to work with, please let me know.\n\nBest regards,\nJasmine Li",
+                "correct": false,
+                "searched_memory": false,
+                "retrieval_hit": false,
+                "tool_calls": [
+                    "write_email"
+                ],
+                "latency": 2.3008701659273356
+            }
+        ]
+    }
+}

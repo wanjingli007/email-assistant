@@ -5,3 +5,29 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# Credentials
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+token.json
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Private email data
+reports/
+*.log
+*.dump
+*.sql
+*.sql.gz
+
+# macOS
+.DS_Store
